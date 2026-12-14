@@ -2,7 +2,7 @@
 const firebaseConfig = {
   apiKey: "AIzaSyDsfiFwoOxTH5hvrpveCKVwrvIddDo8zHw",
   authDomain: "study-quest-arena.firebaseapp.com",
-  databaseURL: "https://study-quest-arena-default-rtdb.asia-southeast1.firebasedatabase.app",
+  databaseURL: "https://study-quest-arena-default-rtdb.asia-southeast1.firebasedatabase.app/",
   projectId: "study-quest-arena",
   storageBucket: "study-quest-arena.firebasestorage.app",
   messagingSenderId: "112506169714",
