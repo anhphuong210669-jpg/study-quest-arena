@@ -10,3 +10,4 @@ const firebaseConfig = {
   measurementId: "G-EHD9T8J6P3"
 };
 export const FIREBASE_READY = !Object.values(firebaseConfig).some(v => String(v).includes("YOUR_"));
+
