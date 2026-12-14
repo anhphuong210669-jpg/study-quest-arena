@@ -82,7 +82,72 @@ async function createRoom() {
 }
 
 async function joinRoom(){if(!await boot())return;myName=$("nameInput").value.trim()||"Player";roomId=$("codeInput").value.trim().toUpperCase();if(!roomId){message("homeMsg","Hãy nhập mã phòng.");return}const snap=await get(ref(db,`rooms/${roomId}`));if(!snap.exists()){message("homeMsg","Không tìm thấy phòng. Kiểm tra lại mã nhé.");return}const room=snap.val();const count=Object.keys(room.players||{}).length;if(room.status!=="lobby"){message("homeMsg","Trận đấu đã bắt đầu, không thể tham gia.");return}if(count>=10){message("homeMsg","Phòng đã đủ 10 người.");return}await set(ref(db,`rooms/${roomId}/players/${uid}`),{name:myName,score:0,host:false,joinedAt:Date.now(),skill:null,skillUsed:false,answered:false});isHost=false;enterRoom()}
-function enterRoom(){show("lobby");$("roomCode").textContent=roomId;$("startBtn").classList.toggle("hidden",!isHost);$("hostNote").textContent=isHost?"Bạn là chủ phòng. Khi mọi người sẵn sàng, hãy bắt đầu.":"Đang chờ chủ phòng bắt đầu trận đấu.";if(roomUnsub)roomUnsub();if(playerUnsub)playerUnsub();roomUnsub=onValue(ref(db,`rooms/${roomId}`),snap=>{if(!snap.exists()){toast("Phòng đã đóng.");show("home");return}roomData=snap.val();if(roomData.status==="playing"){questionSet=roomData.questionIds.map(id=>QUESTIONS.find(q=>q.id===id)).filter(Boolean);show("battle");renderQuestion();startTimer()}if(roomData.status==="finished"){show("results");renderRanks("finalRanks")}if(roomData.status==="lobby")renderPlayers()});playerUnsub=onValue(ref(db,`rooms/${roomId}/players`),snap=>{playersData=snap.val()||{} if (isHost) advanceIfReady();renderPlayers();renderRanks("rankList");const me=playersData[uid];$("myScore").textContent=scoreOf(me);if(me?.skill){currentSkill=skills.find(s=>s.id===me.skill)||null;updateSkillUI()}else{currentSkill=null;updateSkillUI()}})}
+
+function enterRoom() {
+  show("lobby");
+  $("roomCode").textContent = roomId;
+  $("startBtn").classList.toggle("hidden", !isHost);
+
+  $("hostNote").textContent = isHost
+    ? "Bạn là chủ phòng. Khi mọi người sẵn sàng, hãy bắt đầu."
+    : "Đang chờ chủ phòng bắt đầu trận đấu.";
+
+  if (roomUnsub) roomUnsub();
+  if (playerUnsub) playerUnsub();
+
+  roomUnsub = onValue(ref(db, `rooms/${roomId}`), snap => {
+    if (!snap.exists()) {
+      toast("Phòng đã đóng.");
+      show("home");
+      return;
+    }
+
+    roomData = snap.val();
+
+    if (roomData.status === "playing") {
+      questionSet = roomData.questionIds
+        .map(id => QUESTIONS.find(q => q.id === id))
+        .filter(Boolean);
+
+      show("battle");
+      renderQuestion();
+      startTimer();
+    }
+
+    if (roomData.status === "finished") {
+      if (timerLoop) clearInterval(timerLoop);
+      show("results");
+      renderRanks("finalRanks");
+    }
+
+    if (roomData.status === "lobby") {
+      renderPlayers();
+    }
+  });
+
+  playerUnsub = onValue(ref(db, `rooms/${roomId}/players`), snap => {
+    playersData = snap.val() || {};
+
+    renderPlayers();
+    renderRanks("rankList");
+
+    const me = playersData[uid];
+    $("myScore").textContent = scoreOf(me);
+
+    if (me?.skill) {
+      currentSkill = skills.find(s => s.id === me.skill) || null;
+      updateSkillUI();
+    } else {
+      currentSkill = null;
+      updateSkillUI();
+    }
+
+    // Kiểm tra ngay khi danh sách người chơi thay đổi
+    if (isHost && roomData?.status === "playing") {
+      advanceIfReady();
+    }
+  });
+}
 async function startGame(){if(!isHost)return;const snap=await get(ref(db,`rooms/${roomId}/players`));playersData=snap.val()||{};const q=shuffle(QUESTIONS.filter(q=>q.correct!==null)).slice(0,totalQuestions);if(q.length<totalQuestions){message("lobbyMsg","Chưa có đủ câu hỏi đã nhập đáp án đúng. Mở questions.js và điền correct cho ít nhất 10 câu.");return}questionSet=q;await update(ref(db,`rooms/${roomId}`),{status:"playing",questionIds:q.map(x=>x.id),questionIndex:0,deadline:Date.now()+questionSeconds*1000});}
 function renderQuestion(){if(!roomData||roomData.status!=="playing")return;const idx=roomData.questionIndex||0;if(idx>=totalQuestions){if(isHost)update(ref(db,`rooms/${roomId}`),{status:"finished"});return}const q=questionSet[idx];if(!q)return;$("progress").textContent=`Câu ${idx+1} / ${totalQuestions}`;$("question").textContent=q.question;$("answers").innerHTML=Object.entries(q.options).map(([k,v])=>`<button class="answer" data-answer="${k}"><span class="letter">${k}</span>${escapeHtml(v)}</button>`).join("");$("feedback").textContent="";answerLocked=false;document.querySelectorAll(".answer").forEach(b=>b.addEventListener("click",()=>submitAnswer(b.dataset.answer)));const me=playersData[uid]||{};if(me.answered){answerLocked=true;disableAnswers()}if((idx+1)%3===0&&!me.skill&&me.skillQuestion!==idx){assignSkill(idx)}}
 function disableAnswers(){document.querySelectorAll(".answer").forEach(b=>b.disabled=true)}
