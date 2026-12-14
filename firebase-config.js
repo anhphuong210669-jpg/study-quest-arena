@@ -1,13 +1,12 @@
-// 1) Tao project tai https://console.firebase.google.com
-// 2) Bat Authentication > Sign-in method > Anonymous
-// 3) Tao Realtime Database, sau do dan thong tin web app vao object ben duoi.
-export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDsfiFwoOxTH5hvrpveCKVwrvIddDo8zHw",
+  authDomain: "study-quest-arena.firebaseapp.com",
+  databaseURL: "https://study-quest-arena-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "study-quest-arena",
+  storageBucket: "study-quest-arena.firebasestorage.app",
+  messagingSenderId: "112506169714",
+  appId: "1:112506169714:web:aa9df89526cc53186e55eb",
+  measurementId: "G-EHD9T8J6P3"
 };
 export const FIREBASE_READY = !Object.values(firebaseConfig).some(v => String(v).includes("YOUR_"));
