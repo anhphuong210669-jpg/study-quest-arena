@@ -1,1 +1,195 @@
 *{box-sizing:border-box} :root{--navy:#101d49;--blue:#2879df;--ice:#dcecff;--muted:#9eb4d8}body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:#f7faff;background:radial-gradient(ellipse at 50% 0%,#527dc6 0,#244481 43%,#101b45 100%);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff8 1px,transparent 1.8px),radial-gradient(#fff5 2px,transparent 3px);background-size:130px 130px,230px 230px;opacity:.35}.stars{position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#bde2ff0b 50%,transparent 70%)}.topbar{position:relative;z-index:1;width:min(1120px,92%);margin:22px auto;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:11px}.logo>span{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#d7f2ff,#5c9be9);color:#18366d;font-size:25px;box-shadow:0 5px 22px #8acbff55}.logo b{display:block;letter-spacing:2px;font-weight:900}.logo small{display:block;color:#bfd7f7;letter-spacing:2px;font-size:9px}.top-pill,.hero-tags span{font-size:11px;letter-spacing:.7px;color:#dcecff;border:1px solid #c4ddff42;background:#ffffff0d;border-radius:30px;padding:9px 13px}main{width:min(1120px,92%);margin:0 auto;position:relative;z-index:1;min-height:70vh}.screen{display:none}.screen.active{display:block}.ice-hero{margin:45px auto 35px;max-width:850px;padding:12px;border-radius:36px;background:linear-gradient(135deg,#f6fbff,#a9c9f5 17%,#e8f5ff 28%,#9cbbe9 38%,#edf7ff 55%,#769edb 100%);box-shadow:0 25px 70px #07143e88,inset 0 0 0 2px #fff}.hero-inner{min-height:460px;border-radius:27px;background:radial-gradient(ellipse at 50% 0%,#345da9,#1b326b 65%,#101e4b);padding:54px 30px;text-align:center;position:relative;overflow:hidden}.hero-inner:before,.hero-inner:after{content:"";position:absolute;left:-5%;right:-5%;height:28px;background:#dcecff;border-radius:50%;opacity:.8}.hero-inner:before{top:-18px}.hero-inner:after{bottom:-22px;opacity:.3}.mini-label{font-size:11px;font-weight:900;letter-spacing:3px;color:#9ed7ff}.hero-inner h1{font-size:clamp(48px,8vw,88px);line-height:.88;margin:17px 0 14px;font-weight:1000;letter-spacing:-3px;text-shadow:0 4px 0 #3a79c9,0 9px 20px #06173e}.hero-inner h1 em{font-style:normal;color:#d9f1ff}.hero-inner>p{color:#c8dcf8;margin:0 auto 28px}.entry{display:flex;gap:9px;max-width:610px;margin:0 auto 12px;padding:8px;background:#f8fbff;border:3px solid #b9d6fa;border-radius:17px;box-shadow:0 8px 0 #081944}.entry input{min-width:0;flex:1;border:0;outline:0;background:transparent;padding:11px;color:#233b67;font:700 15px Nunito}.entry input::placeholder{color:#7e8fa8}.btn{border:0;border-radius:12px;padding:13px 20px;font:900 13px Nunito;letter-spacing:.6px;cursor:pointer;transition:.18s;box-shadow:0 4px 0 #0a1b43}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{color:#fff;background:linear-gradient(#3e9cff,#1263c3)}.secondary{background:#eaf5ff;color:#21477e;margin-top:7px}.hero-tags{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:28px}.msg{min-height:20px;color:#ffd98b;font-size:13px;margin-top:10px}.panel{background:linear-gradient(145deg,#1c3977ed,#102451f2);border:1px solid #c4ddff42;border-radius:24px;padding:26px;box-shadow:0 18px 50px #06143c66}.panel-head,.battle-head{display:flex;justify-content:space-between;align-items:center}.panel h2,.battle-head h2{margin:4px 0 15px;font-size:29px}.text-btn{background:none;border:0;color:#c9dcf8;cursor:pointer;font:700 13px Nunito}.codebox{display:flex;align-items:center;justify-content:center;gap:18px;background:#0b1b43;border:1px solid #9cc8ff55;border-radius:16px;padding:17px;margin:15px auto 8px;max-width:460px}.codebox small{color:#a9c7ee;font-size:10px;letter-spacing:2px}.codebox strong{font-size:30px;letter-spacing:7px;color:#fff}.small{padding:9px 13px;font-size:11px;background:#e7f3ff;color:#1c4b89}.muted{color:#a8bddf;font-size:12px}.center{text-align:center}.lobby-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;margin-top:25px}.lobby-grid h3,.ranking h3{margin:0 0 14px}.lobby-grid h3 span{color:#9fcaff;font-size:13px;margin-left:8px}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.player{background:#ffffff0c;border:1px solid #ffffff1b;border-radius:12px;padding:12px;display:flex;align-items:center;gap:9px}.avatar{width:30px;height:30px;border-radius:10px;background:#d5edff;color:#244b84;display:grid;place-items:center;font-weight:900}.rules{background:#0d204b88;border:1px solid #ffffff1a;border-radius:15px;padding:17px}.rules p{color:#d1e1f7;font-size:13px}.wide{width:100%;margin-top:12px}.battle-head{margin:20px 0}.timer{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e8f7ff,#78b9f2);color:#163b73;font-size:25px;font-weight:1000;box-shadow:0 0 0 6px #b9ddff25}.score{background:#0e2453;border:1px solid #ffffff2b;padding:12px 17px;border-radius:30px}.battle-grid{display:grid;grid-template-columns:1fr 290px;gap:18px}.question-panel h2{font-size:25px;line-height:1.35;margin:22px 0}.q-meta{display:flex;align-items:center;justify-content:space-between}.tag{background:#d9efff;color:#194477;padding:6px 11px;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:1px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{background:#eaf4ff;color:#173766;border:3px solid transparent;border-radius:13px;padding:17px;text-align:left;font:800 14px Nunito;cursor:pointer;min-height:68px}.answer:hover{border-color:#73baff}.answer:disabled{cursor:default;opacity:.8}.answer .letter{display:inline-grid;place-items:center;background:#c8e2ff;width:25px;height:25px;border-radius:8px;margin-right:9px}.feedback{min-height:27px;margin-top:13px;color:#bde5ff;font-weight:800}.skillbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ffffff22;margin-top:12px;padding-top:17px}.skillbar small{display:block;color:#9fbce5;font-size:10px;letter-spacing:1px}.skillbar b{display:block;margin:4px 0}.skill{background:linear-gradient(#b9a4ff,#7652d2);color:#fff}.ranking{padding:20px}.rank-row{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #ffffff18;font-size:13px}.rank-row strong{margin-left:auto;color:#bfe0ff}.rank-no{width:23px;color:#ffda83;font-weight:900}.result{text-align:center;max-width:650px;margin:35px auto}.trophy{font-size:55px}.result h1{font-size:clamp(25px,5vw,42px)}#finalRanks{margin:25px auto;text-align:left;max-width:440px}.final-row{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #ffffff20}.result .btn{margin-top:15px}footer{text-align:center;color:#a7bddf;font-size:11px;letter-spacing:1px;padding:28px 10px;position:relative;z-index:1}footer span{color:#6fc2ff}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#eaf5ff;color:#183b70;padding:12px 18px;border-radius:12px;font-weight:800;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:9}.toast.show{opacity:1}.hidden{display:none!important}@media(max-width:760px){.topbar{align-items:flex-start}.top-pill{font-size:9px}.ice-hero{margin-top:25px}.hero-inner{padding:45px 15px;min-height:430px}.entry{flex-wrap:wrap}.entry input{flex-basis:40%}.entry .btn{width:100%}.lobby-grid,.battle-grid{grid-template-columns:1fr}.players{grid-template-columns:1fr 1fr}.battle-head h2{font-size:22px}.question-panel h2{font-size:21px}.answers{grid-template-columns:1fr}.skillbar{align-items:flex-start;flex-direction:column}.skill{width:100%}.panel{padding:18px}}
+
+/* =================================
+   STUDY QUEST ARENA - ANIMATIONS
+================================= */
+
+/* 1. Hiệu ứng xuất hiện màn hình */
+.screen.active {
+  animation: screenEnter 0.45s ease both;
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Câu hỏi xuất hiện */
+.question-panel.question-enter {
+  animation: questionEnter 0.5s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes questionEnter {
+  from {
+    opacity: 0;
+    transform: translateX(35px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* 3. Đáp án đúng */
+.answer.correct {
+  background: linear-gradient(135deg, #b8ffd2, #42d889);
+  color: #064c2b;
+  border-color: #65ffad;
+  animation: correctPulse .55s ease;
+  box-shadow: 0 0 22px #42ff9977;
+}
+
+@keyframes correctPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+
+/* 4. Đáp án sai */
+.answer.wrong {
+  background: linear-gradient(135deg, #ffd0d0, #ff7777);
+  color: #711b25;
+  border-color: #ff7777;
+  animation: wrongShake .4s ease;
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* 5. Hiệu ứng XP bay lên */
+.xp-pop {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  color: #ffe477;
+  font-size: 25px;
+  font-weight: 1000;
+  text-shadow: 0 2px 12px #ffbd35;
+  animation: xpFloat 1.15s ease-out forwards;
+}
+
+@keyframes xpFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(.6);
+  }
+  20% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translateY(-85px) scale(1.25);
+  }
+}
+
+/* 6. Thanh tiến trình */
+.progress-fill {
+  transition: width .45s ease;
+}
+
+/* 7. Đồng hồ cảnh báo */
+.timer.urgent {
+  animation: timerPulse .65s infinite alternate;
+  background: linear-gradient(145deg, #ffe4a6, #ff8d70);
+  color: #762b22;
+}
+
+@keyframes timerPulse {
+  to {
+    transform: scale(1.1);
+    box-shadow: 0 0 22px #ff8d7088;
+  }
+}
+
+/* 8. Hiệu ứng chiến thắng */
+.result.victory {
+  animation: victoryEnter .8s cubic-bezier(.2,1.5,.5,1);
+}
+
+@keyframes victoryEnter {
+  from {
+    opacity: 0;
+    transform: scale(.75) translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.trophy {
+  display: inline-block;
+  animation: trophyFloat 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px #ffdc70);
+}
+
+@keyframes trophyFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* 9. Bảng xếp hạng xuất hiện */
+.final-row {
+  animation: rankEnter .45s ease both;
+}
+
+.final-row:nth-child(1) { animation-delay: .1s; }
+.final-row:nth-child(2) { animation-delay: .2s; }
+.final-row:nth-child(3) { animation-delay: .3s; }
+
+@keyframes rankEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 10. Hiệu ứng hover cho người chơi */
+.player {
+  transition: transform .2s, background .2s;
+}
+
+.player:hover {
+  transform: translateY(-3px);
+  background: #ffffff18;
+}
+
+/* 11. Pháo giấy */
+.confetti {
+  position: fixed;
+  top: -15px;
+  width: 9px;
+  height: 13px;
+  z-index: 99;
+  pointer-events: none;
+  animation: confettiFall 2.8s linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* 12. Hỗ trợ người dùng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
