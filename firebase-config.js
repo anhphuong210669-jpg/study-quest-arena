@@ -1,5 +1,5 @@
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyDsfiFwoOxTH5hvrpveCKVwrvIddDo8zHw",
   authDomain: "study-quest-arena.firebaseapp.com",
   databaseURL: "https://study-quest-arena-default-rtdb.asia-southeast1.firebasedatabase.app/",
